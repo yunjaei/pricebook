@@ -13,13 +13,15 @@
 
 ## 현재 상태
 
-Spring Boot 프로젝트 뼈대만 있고 DB는 아직 연결하지 않았다. 가격 비교, 검색, 추천 순서로 만들며, 앞 기능을 배포하기 전에 다음 기능을 미리 만들지 않는다.
+Spring Boot 프로젝트에 PostgreSQL을 연결했고, 표와 API는 아직 없다. 가격 비교, 검색, 추천 순서로 만들며, 앞 기능을 배포하기 전에 다음 기능을 미리 만들지 않는다.
 
 ## 명령
 
 - 실행: `./gradlew bootRun` (http://localhost:8080)
 - 테스트: `./gradlew test`
 - 빌드: `./gradlew build`
+
+실행과 테스트에는 로컬 PostgreSQL과 `src/main/resources/application-local.yml`의 접속 정보가 필요하다.
 
 Gradle을 실행하려면 `JAVA_HOME`이 설치된 JDK를 가리켜야 한다. 컴파일에 쓰는 JDK 21은 없으면 Gradle이 자동으로 내려받는다.
 
