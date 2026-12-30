@@ -1,7 +1,10 @@
 package com.pricebook.product;
 
+import java.util.Optional;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 
@@ -22,5 +25,9 @@ public interface ProductRepository extends Repository<Product, Long> {
 			WHERE :categoryId IS NULL OR p.category.id = :categoryId
 			""")
 	Page<ProductSummary> findSummaries(Long categoryId, Pageable pageable);
+
+	/** 상품 한 개를 카테고리와 함께 조회 */
+	@EntityGraph(attributePaths = "category")
+	Optional<Product> findById(Long id);
 
 }

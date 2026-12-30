@@ -19,9 +19,13 @@ public class ProductService {
 	/** 상품 저장소 */
 	private final ProductRepository productRepository;
 
+	/** 가격 저장소 */
+	private final OfferRepository offerRepository;
+
 	/** 저장소를 주입받아 생성 */
-	public ProductService(ProductRepository productRepository) {
+	public ProductService(ProductRepository productRepository, OfferRepository offerRepository) {
 		this.productRepository = productRepository;
+		this.offerRepository = offerRepository;
 	}
 
 	/** 상품 목록 한 페이지 조회 */
@@ -30,6 +34,12 @@ public class ProductService {
 				PageRequest.of(Math.min(page, MAX_PAGE), PAGE_SIZE));
 		return new ProductListResponse(result.getContent(), page, PAGE_SIZE, result.getTotalElements(),
 				result.getTotalPages());
+	}
+
+	/** 상품 상세와 판매처별 가격 조회 */
+	public ProductDetailResponse findProduct(Long id) {
+		Product product = productRepository.findById(id).orElseThrow(ProductNotFoundException::new);
+		return ProductDetailResponse.of(product, offerRepository.findAllByProductIdOrderByPriceAscSellerAsc(id));
 	}
 
 }

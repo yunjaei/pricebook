@@ -1,6 +1,7 @@
 package com.pricebook.product;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +26,12 @@ public class ProductController {
 	public ProductListResponse getProducts(@RequestParam(required = false) Long categoryId,
 			@RequestParam(defaultValue = "0") @Min(0) int page) {
 		return productService.findProducts(categoryId, page);
+	}
+
+	/** 상품 상세 응답 */
+	@GetMapping("/{id}")
+	public ProductDetailResponse getProduct(@PathVariable Long id) {
+		return productService.findProduct(id);
 	}
 
 }

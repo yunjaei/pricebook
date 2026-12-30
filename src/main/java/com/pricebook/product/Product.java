@@ -32,4 +32,24 @@ public class Product {
 	protected Product() {
 	}
 
+	/** 상품 번호 조회 */
+	public Long getId() {
+		return id;
+	}
+
+	/** 카테고리 조회 */
+	public Category getCategory() {
+		return category;
+	}
+
+	/** 상품 이름 조회 */
+	public String getName() {
+		return name;
+	}
+
+	/** 사진 주소 조회 */
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
 }

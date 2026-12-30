@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상품 상세 | pricebook</title>
+  <link rel="icon" href="/images/default.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/product.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">pricebook</a>
+  </header>
+  <main>
+    <a class="back" href="/">&lt; 목록으로</a>
+    <p id="status" class="status" role="status">상품을 불러오는 중입니다.</p>
+    <article id="product" class="product" hidden>
+      <div id="product-image" class="product-image"></div>
+      <div>
+        <p id="product-category" class="product-category"></p>
+        <h1 id="product-name"></h1>
+        <h2>판매처별 가격</h2>
+        <p id="no-offers" class="product-price none" hidden>판매처 없음</p>
+        <ul id="offers" class="offers"></ul>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

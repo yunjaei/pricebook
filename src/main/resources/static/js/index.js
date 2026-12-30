@@ -1,4 +1,4 @@
-const DEFAULT_IMAGE = "/images/default.svg";
+import { createImage, formatPrice, getJson } from "/js/common.js";
 
 const categoriesEl = document.querySelector("#categories");
 const statusEl = document.querySelector("#status");
@@ -6,15 +6,6 @@ const productsEl = document.querySelector("#products");
 
 // 마지막 상품 요청 번호, 늦게 온 이전 응답을 버릴 때 쓴다
 let lastRequest = 0;
-
-// API를 호출해 JSON을 받는다
-async function getJson(url) {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`${url} ${response.status}`);
-  }
-  return response.json();
-}
 
 // 카테고리 버튼을 만든다
 function createCategoryButton(id, name) {
@@ -28,18 +19,13 @@ function createCategoryButton(id, name) {
 
 // 상품 카드를 만든다
 function createProductCard(product) {
-  const image = document.createElement("img");
-  image.src = product.imageUrl ?? DEFAULT_IMAGE;
-  image.alt = "";
-  image.addEventListener("error", () => { image.src = DEFAULT_IMAGE; }, { once: true });
-
   const name = document.createElement("span");
   name.className = "product-name";
   name.textContent = product.name;
 
   const link = document.createElement("a");
   link.href = `/product.html?id=${product.id}`;
-  link.append(image, name, createPrice(product.lowestPrice));
+  link.append(createImage(product.imageUrl), name, createPrice(product.lowestPrice));
 
   const item = document.createElement("li");
   item.append(link);
@@ -57,7 +43,7 @@ function createPrice(lowestPrice) {
   }
   const label = document.createElement("small");
   label.textContent = "최저 ";
-  price.append(label, `${lowestPrice.toLocaleString("ko-KR")}원`);
+  price.append(label, formatPrice(lowestPrice));
   return price;
 }
 

@@ -18,6 +18,12 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	/** 서버 오류 기록용 */
 	private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
+	/** 찾는 대상이 없는 오류 */
+	@ExceptionHandler(NotFoundException.class)
+	public ResponseEntity<ErrorResponse> handleNotFound(NotFoundException e) {
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(e.getCode(), e.getMessage()));
+	}
+
 	/** 예상하지 못한 오류는 로그에만 자세히 남긴다 */
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ErrorResponse> handleUnexpected(Exception e) {
