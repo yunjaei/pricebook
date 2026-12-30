@@ -13,7 +13,7 @@
 
 ## 현재 상태
 
-Spring Boot 프로젝트에 PostgreSQL을 연결했고, 표 3개와 가짜 상품 100개가 있다. 가격 비교의 API와 화면(`src/main/resources/static`)은 모두 만들었고, 배포(`Dockerfile`)만 남았다. 가격 비교, 검색, 추천 순서로 만들며, 앞 기능을 배포하기 전에 다음 기능을 미리 만들지 않는다.
+Spring Boot 프로젝트에 PostgreSQL을 연결했고, 표 3개와 가짜 상품 100개가 있다. 가격 비교의 API와 화면(`src/main/resources/static`)을 만들어 Render(서버)와 Neon(DB)의 무료 요금제로 배포했다. 다음은 검색이다. 가격 비교, 검색, 추천 순서로 만들며, 앞 기능을 배포하기 전에 다음 기능을 미리 만들지 않는다.
 
 ## 명령
 
