@@ -13,7 +13,7 @@
 
 ## 현재 상태
 
-Spring Boot 프로젝트에 PostgreSQL을 연결했고, 표와 API는 아직 없다. 가격 비교, 검색, 추천 순서로 만들며, 앞 기능을 배포하기 전에 다음 기능을 미리 만들지 않는다.
+Spring Boot 프로젝트에 PostgreSQL을 연결했고, 표 3개와 가짜 상품 100개가 있다. API와 화면은 아직 없다. 가격 비교, 검색, 추천 순서로 만들며, 앞 기능을 배포하기 전에 다음 기능을 미리 만들지 않는다.
 
 ## 명령
 
@@ -28,12 +28,13 @@ Gradle을 실행하려면 `JAVA_HOME`이 설치된 JDK를 가리켜야 한다. �
 ## 기술
 
 - Java 21, Spring Boot, Gradle
-- PostgreSQL
+- PostgreSQL, 표 변경은 Flyway(`src/main/resources/db/migration`)
 - 화면은 프레임워크 없이 HTML, CSS, JavaScript
 
 ## 지킬 것
 
 - PRD의 "만들지 않는 것"에 있는 기능은 넣지 않는다. 특히 외부 쇼핑몰 화면을 긁어오지 않는다.
+- 이미 적용된 마이그레이션 파일은 고치지 않는다. 바꿀 것이 있으면 다음 번호의 파일을 추가한다.
 - 가격은 원 단위 정수로 다룬다.
 - 최저가는 저장하지 않고 `offer`에서 계산한다.
 - API 오류는 모두 `{ "code", "message" }` 모양으로 보내고, 500 오류의 자세한 내용은 서버 로그에만 남긴다.
