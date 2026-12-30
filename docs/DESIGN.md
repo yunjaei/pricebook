@@ -155,6 +155,7 @@ LIMIT 20 OFFSET 0;
 | 상황 | 상태 코드 | `code` |
 |---|---|---|
 | 없는 상품 번호 | 404 | `PRODUCT_NOT_FOUND` |
+| 없는 주소 | 404 | `NOT_FOUND` |
 | 번호가 숫자가 아니거나 `page`가 음수 | 400 | `INVALID_REQUEST` |
 | 예상하지 못한 서버 오류 | 500 | `INTERNAL_ERROR` |
 
